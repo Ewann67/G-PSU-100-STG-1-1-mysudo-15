@@ -1,0 +1,44 @@
+##
+## EPITECH PROJECT, 2025
+## day12
+## File description:
+## day12
+##
+
+SRC	=	src/main.c	\
+	src/parse_file.c	\
+	src/analyse_format.c	\
+	src/uid_verif.c	\
+	src/command_parser.c	\
+	src/password.c	\
+
+OBJ	=	main.o	\
+	parse_file.o	\
+	analyse_format.o	\
+	uid_verif.o	\
+	command_parser.o	\
+	password.o	\
+
+NAME	=	my_sudo
+
+all: library $(OBJ)
+	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt
+
+setuid:
+	sudo chown root:root $(NAME)
+	sudo chmod u+s $(NAME)
+
+library:
+	$(MAKE) -C lib/my/ all
+
+$(OBJ): $(SRC)
+	epiclang -c $(SRC)
+
+clean:
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+	$(MAKE) -C lib/my/ fclean
+
+re: fclean all
