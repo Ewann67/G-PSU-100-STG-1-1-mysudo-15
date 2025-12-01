@@ -12,7 +12,7 @@
 #include "../include/my.h"
 #include "../include/sudo.h"
 
-char *found_good_line(char **str, char *uid, int *i)
+static char *found_good_line(char **str, char *uid, int *i)
 {
     char **tmp;
     char *user;

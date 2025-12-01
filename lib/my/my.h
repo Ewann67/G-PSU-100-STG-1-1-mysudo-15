@@ -89,5 +89,6 @@ int char_to_int(char c);
 char *put_at_begin(char *str, char c);
 char *current_group(void);
 char *get_user(void);
+int string_to_int(char *str);
 
 #endif

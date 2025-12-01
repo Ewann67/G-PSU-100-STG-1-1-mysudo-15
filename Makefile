@@ -15,6 +15,7 @@ SRC	=	src/main.c	\
 	src/verification.c	\
 	src/help.c	\
 	src/uid_search.c	\
+	src/flags.c	\
 
 OBJ	=	main.o	\
 	parse_file.o	\
@@ -26,6 +27,7 @@ OBJ	=	main.o	\
 	verification.o	\
 	help.o	\
 	uid_search.o	\
+	flags.o	\
 
 NAME	=	my_sudo
 

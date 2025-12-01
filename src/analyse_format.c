@@ -9,8 +9,8 @@
 #include "../include/my.h"
 
 const sudo_flags_t su_flags[2] = {
-    {"-u", &test},
-    {"-g", &test},
+    {"-u", &u_flag},
+    {"-g", &g_flag},
 };
 
 int verif_struct(const char *str)

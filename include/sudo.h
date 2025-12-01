@@ -9,14 +9,17 @@
 
 #ifndef SUDO_H
     #define SUDO_H
-void test(void);
+void test(const char **str);
 typedef struct sudo_flags {
     char *str;
-    void (*pf)(void);
+    int (*pf)(const char **);
 } sudo_flags_t;
 extern const sudo_flags_t su_flags[2];
+int u_flag(const char **str);
+int g_flag(const char **str);
+int execution(const char **str);
 int analyse_format(int argc, char **argv);
-int use_flag(const char *str);
+int use_flag(const char **str);
 void free_all(char **str);
 char *shadow_line(void);
 int uid_verif(void);

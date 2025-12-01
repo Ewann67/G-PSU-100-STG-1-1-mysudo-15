@@ -17,10 +17,19 @@ int flag_pos(int argc, char **argv)
     return 0;
 }
 
-int use_flag(const char *str)
+int call_flags(const char **str, int i)
+{
+    if (su_flags[i].pf(str))
+        return 84;
+    if (execution(str))
+        return 84;
+    return 0;
+}
+
+int use_flag(const char **str)
 {
     for (int i = 0; i < 2; i++)
-        if (my_strcmp(su_flags[i].str, str))
-            su_flags[i].pf();
-    return 1;
+        if (my_strcmp(su_flags[i].str, str[1]))
+            return call_flags(str, i);
+    return 84;
 }

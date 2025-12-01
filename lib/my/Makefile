@@ -50,7 +50,8 @@ SRC	=	output.c	\
 	multiple_word_cmpt.c	\
 	put_at_begin.c	\
 	current_group.c	\
-	get_user.c
+	get_user.c	\
+	string_to_int.c
 
 OBJ	=	$(SRC:.c=.o)
 
