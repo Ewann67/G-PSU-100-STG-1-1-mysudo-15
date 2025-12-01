@@ -6,6 +6,7 @@
 */
 
 #include "../include/sudo.h"
+#include <stdlib.h>
 
 void test(void)
 {
@@ -20,7 +21,8 @@ int main(int argc, char **argv)
         return 84;
     if (state_verif())
         return 84;
-    if (argv[1][0] == '-')
-        use_flag(argv[1]);
+    if (argc > 1)
+        if (argv[1][0] == '-')
+            use_flag(argv[1]);
     return 0;
 }

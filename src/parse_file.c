@@ -34,7 +34,7 @@ void free_all(char **str)
 
 static char *found(char **str)
 {
-    char *usr = get_user();
+    char *usr = user_return();
     char *temp = NULL;
     char *usr_with_colon = malloc(sizeof(char) * (my_strlen(usr) + 2));
 
@@ -83,14 +83,16 @@ int last_type(char *str)
 char *hashing(char *str)
 {
     int cmpt = 0;
+    int i;
     char *final = malloc(sizeof(char) * (last_type(str) + 1));
 
     final[my_strlen(str)] = '\0';
-    for (int i = 0; str[i] != '\0' && i <= last_type(str); i++){
+    for (i = 0; str[i] != '\0' && i <= last_type(str); i++){
         if (str[i] == '$')
             cmpt++;
         final[i] = str[i];
     }
+    final[i] = '\0';
     return final;
 }
 

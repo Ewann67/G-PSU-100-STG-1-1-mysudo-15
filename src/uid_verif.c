@@ -39,7 +39,7 @@ static char *found_good_line(char **str, char *target)
     return good_line(str, target, &i);
 }
 
-static char **read_file(const char *path)
+char **read_file(const char *path)
 {
     struct stat filestat;
     char *buf;
@@ -56,7 +56,7 @@ static char **read_file(const char *path)
     return str;
 }
 
-int virgule_verif(char *str)
+static int virgule_verif(char *str)
 {
     for (int i = 0; str[i] != '\0'; i++)
         if (str[i] == ',')
@@ -64,7 +64,7 @@ int virgule_verif(char *str)
     return 0;
 }
 
-int virgule_cmp(char **str, char *usr)
+static int virgule_cmp(char **str, char *usr)
 {
     for (int i = 0; str[i] != NULL; i++)
         if (my_strcmp(str[i], usr)){
@@ -76,7 +76,7 @@ int virgule_cmp(char **str, char *usr)
 
 int final_verif(char *str)
 {
-    char *user = get_user();
+    char *user = user_return();
     char **tmp;
     char **new = my_str_to_word_array_delim(str, ':');
 

@@ -14,6 +14,7 @@ SRC	=	src/main.c	\
 	src/parse_flag.c	\
 	src/verification.c	\
 	src/help.c	\
+	src/uid_search.c	\
 
 OBJ	=	main.o	\
 	parse_file.o	\
@@ -24,15 +25,14 @@ OBJ	=	main.o	\
 	parse_flag.o	\
 	verification.o	\
 	help.o	\
+	uid_search.o	\
 
 NAME	=	my_sudo
 
-all: library $(OBJ)
-	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt
+all : exe
 
-setuid:
-	sudo chown root:root $(NAME)
-	sudo chmod u+s $(NAME)
+exe: library $(OBJ)
+	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt
 
 library:
 	$(MAKE) -C lib/my/ all

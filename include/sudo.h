@@ -27,9 +27,11 @@ char *remove_newline(char *str);
 char *get_password(void);
 char *mdp_hash(char *hash_type);
 int passwd(void);
+char **read_file(const char *path);
 int flag_pos(int argc, char **argv);
 int verif(void);
 int state_verif(void);
 void h_print(void);
+char *user_return(void);
 int h_verif(int argc, char **argv);
 #endif
