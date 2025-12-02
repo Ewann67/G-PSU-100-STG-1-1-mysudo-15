@@ -86,13 +86,12 @@ char *hashing(char *str)
     int i;
     char *final = malloc(sizeof(char) * (last_type(str) + 1));
 
-    final[my_strlen(str)] = '\0';
     for (i = 0; str[i] != '\0' && i <= last_type(str); i++){
         if (str[i] == '$')
             cmpt++;
         final[i] = str[i];
     }
-    final[i] = '\0';
+    final[last_type(str)] = '\0';
     return final;
 }
 

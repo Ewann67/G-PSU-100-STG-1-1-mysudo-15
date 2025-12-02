@@ -5,6 +5,7 @@
 ## day12
 ##
 
+CFLAGS += -g
 SRC	=	src/main.c	\
 	src/parse_file.c	\
 	src/analyse_format.c	\
@@ -44,7 +45,7 @@ library:
 	$(MAKE) -C lib/my/ all
 
 $(OBJ): $(SRC)
-	epiclang -c $(SRC)
+	epiclang -c $(SRC) $(CFLAGS)
 
 clean:
 	rm -f $(OBJ)
