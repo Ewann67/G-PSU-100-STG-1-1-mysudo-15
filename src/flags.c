@@ -117,14 +117,9 @@ int execution(const char **str)
     char **new_str;
 
     if (str[1][0] == '-')
-        begin += 2;
-    program = malloc(
-        sizeof(char) * (my_strlen("/bin/") + my_strlen(str[begin]) + 1));
-    my_strcpy(program, "/bin/");
-    my_strcat(program, str[begin]);
+        begin += 2;;
     new_str = new_tab((char **)str, begin);
-    if (execv(program, new_str) == -1){
-        free(program);
+    if (execv(str[begin], new_str) == -1){
         free_all(new_str);
         return 1;
     }

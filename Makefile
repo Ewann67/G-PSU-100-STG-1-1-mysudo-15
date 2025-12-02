@@ -36,6 +36,10 @@ all : exe
 exe: library $(OBJ)
 	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt
 
+setuid:
+	sudo chown root:root $(NAME)
+	sudo chmod u+s $(NAME)
+
 library:
 	$(MAKE) -C lib/my/ all
 
