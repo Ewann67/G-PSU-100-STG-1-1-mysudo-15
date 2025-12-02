@@ -113,7 +113,6 @@ char **new_tab(char **str, int begin)
 int execution(const char **str)
 {
     int begin = 1;
-    char *program;
     char **new_str;
 
     if (str[1][0] == '-')
@@ -123,7 +122,6 @@ int execution(const char **str)
         free_all(new_str);
         return 1;
     }
-    free(program);
     free_all(new_str);
     return 0;
 }
