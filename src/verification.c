@@ -27,11 +27,7 @@ int state_verif(void)
 {
     int state = 0;
 
-    for (int i = 0; i < 3 && state != -1; i++) {
-        state = verif();
-        if (state)
-            break;
-    }
+    state = verif();
     if (state == -1 || state == 0)
         return 1;
     state = 0;
