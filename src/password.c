@@ -25,7 +25,7 @@ char *get_password(void)
 {
     char *line = NULL;
     size_t len = 0;
-    ssize_t read;
+    ssize_t read = 0;
 
     printf("[sudo] password for %s: ", user_return());
     read = getline(&line, &len, stdin);
@@ -63,6 +63,8 @@ int passwd(void)
 
     hash_format(&hash_shadow, &format);
     hash_entry = mdp_hash(format);
+    if (hash_entry == NULL)
+        return 0;
     if (my_strcmp(hash_entry, hash_shadow))
         status = 1;
     free(hash_entry);
