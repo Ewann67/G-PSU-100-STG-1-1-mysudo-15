@@ -37,4 +37,13 @@ int state_verif(void);
 void h_print(void);
 char *user_return(void);
 int h_verif(int argc, char **argv);
+char *found_good_line_groups(char **str, char *target);
+char *found_good_line_uid(char **str, char *target);
+char *found_good_line_gid(char **str, char *target);
+int final_verif(char *str);
+int groups_reads(char *groups);
+int virgule_process(char *str);
+int uid_parse(char *uid);
+int gid_parse(char *gid);
+int arg_verif(char *str);
 #endif

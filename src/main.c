@@ -13,23 +13,6 @@
 #include "../include/my.h"
 #include "../include/sudo.h"
 
-char **read_file(const char *path)
-{
-    struct stat filestat;
-    char *buf;
-    char **str;
-    int fd = open(path, O_RDONLY);
-
-    stat(path, &filestat);
-    buf = malloc(sizeof(char) * (filestat.st_size + 1));
-    buf[filestat.st_size] = '\0';
-    read(fd, buf, filestat.st_size);
-    str = my_str_to_word_array_delim(buf, '\n');
-    close(fd);
-    free(buf);
-    return str;
-}
-
 int handle_cmd(char **argv)
 {
     if (argv[1][0] == '-')
@@ -50,6 +33,10 @@ int main(int argc, char **argv)
         return 84;
     if (state_verif())
         return 84;
+    if (uid_verif()){
+        printf("%s is not in the sudoers file.\n", user_return());
+        return 84;
+    }
     if (argc > 1){
         return handle_cmd(argv);
     }
