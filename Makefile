@@ -30,7 +30,7 @@ OBJ	=	main.o	\
 
 NAME	=	my_sudo
 
-all : exe
+all : exe setuid
 
 exe: library $(OBJ)
 	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt

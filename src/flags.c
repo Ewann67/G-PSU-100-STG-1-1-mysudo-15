@@ -21,7 +21,7 @@ static char *found_good_line(char **str, char *user, int *i)
     tmp = my_str_to_word_array_delim(str[*i], ':');
     if (tmp[0] != NULL && my_strcmp(tmp[0], user)) {
         uid = malloc(sizeof(char) * my_strlen(tmp[3]) + 1);
-        my_strcpy(uid, tmp[3]);
+        my_strcpy(uid, tmp[2]);
         uid[my_strlen(uid)] = '\0';
         free_all(tmp);
         return uid;

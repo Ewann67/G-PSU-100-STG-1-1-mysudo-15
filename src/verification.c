@@ -5,6 +5,7 @@
 ** verification
 */
 
+#include <unistd.h>
 #include <stdio.h>
 #include "../include/sudo.h"
 
@@ -21,6 +22,8 @@ int state_verif(void)
     int state = 0;
     int cmpt = 0;
 
+    if (getuid() == 0)
+        return 0;
     for (int i = 0; i < 3 && state != -1; i++) {
         state = verif();
         if (state)
