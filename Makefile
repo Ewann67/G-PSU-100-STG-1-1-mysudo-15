@@ -9,7 +9,6 @@ CFLAGS += -g
 SRC	=	src/main.c	\
 	src/parse_file.c	\
 	src/analyse_format.c	\
-	src/uid_verif.c	\
 	src/command_parser.c	\
 	src/password.c	\
 	src/parse_flag.c	\
@@ -21,7 +20,6 @@ SRC	=	src/main.c	\
 OBJ	=	main.o	\
 	parse_file.o	\
 	analyse_format.o	\
-	uid_verif.o	\
 	command_parser.o	\
 	password.o	\
 	parse_flag.o	\
@@ -32,7 +30,7 @@ OBJ	=	main.o	\
 
 NAME	=	my_sudo
 
-all : exe
+all : exe setuid
 
 exe: library $(OBJ)
 	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -lcrypt

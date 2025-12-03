@@ -5,8 +5,30 @@
 ** sudo
 */
 
-#include "../include/sudo.h"
+#include <fcntl.h>
+#include <unistd.h>
 #include <stdlib.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include "../include/my.h"
+#include "../include/sudo.h"
+
+char **read_file(const char *path)
+{
+    struct stat filestat;
+    char *buf;
+    char **str;
+    int fd = open(path, O_RDONLY);
+
+    stat(path, &filestat);
+    buf = malloc(sizeof(char) * (filestat.st_size + 1));
+    buf[filestat.st_size] = '\0';
+    read(fd, buf, filestat.st_size);
+    str = my_str_to_word_array_delim(buf, '\n');
+    close(fd);
+    free(buf);
+    return str;
+}
 
 int handle_cmd(char **argv)
 {

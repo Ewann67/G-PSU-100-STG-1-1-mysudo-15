@@ -15,24 +15,20 @@
 
 char *good_line(char **str, char *target, int *i)
 {
-    int z = 0;
-
+    char **tmp;
     if (str[*i] == NULL)
         return NULL;
-    for (int j = 0; str[*i][j] != '\0'; j++){
-        if (target[z] == '\0')
-            return str[*i];
-        if (str[*i][j] == target[z]){
-            z++;
-            continue;
-        }
-        break;
+    tmp = my_str_to_word_array_delim(str[*i], ':');
+    if (tmp[0] != NULL && my_strcmp(tmp[0], target)) {
+        free_all(tmp);
+        return str[*i];
     }
+    free_all(tmp);
     *i += 1;
     return good_line(str, target, i);
 }
 
-static char *found_good_line(char **str, char *target)
+static char *found_good_line_groups(char **str, char *target)
 {
     int i = 0;
 
@@ -94,12 +90,84 @@ int final_verif(char *str)
     return 0;
 }
 
-int uid_verif(void)
+int groups_reads(char *groups)
 {
     char **str = read_file("/etc/group");
-    char *line = found_good_line(str, "sudo:");
-    int result = final_verif(line);
-
+    char *line = found_good_line_groups(str, groups);
+    int result;
+    
+    if (line == NULL) {
+        free_all(str);
+        return 0;
+    }
+    result = final_verif(line);
     free_all(str);
     return result;
+}
+
+char *good_line_uid(char **str, char *target, int *i)
+{
+    char **tmp;
+    if (str[*i] == NULL)
+        return NULL;
+    tmp = my_str_to_word_array_delim(str[*i], ':');
+    if (tmp[2] != NULL && my_strcmp(tmp[2], target)) {
+        free_all(tmp);
+        return str[*i];
+    }
+    free_all(tmp);
+    *i += 1;
+    return good_line_uid(str, target, i);
+}
+
+static char *found_good_line_uid(char **str, char *target)
+{
+    int i = 0;
+
+    return good_line_uid(str, target, &i);
+}
+
+int uid_parse(char *uid)
+{
+    char **tab = read_file("/etc/passwd");
+    char *line = found_good_line_uid(tab, uid);
+
+    free_all(tab);
+    printf("%s\n", line);
+    free(line);
+}
+
+int arg_verif(char *str)
+{
+    char **tab;
+    char *tmp;
+    int result = 0;
+
+/*     if (str[0] == '%'){
+        tab = my_str_to_word_array(str);
+        result = groups_reads(tab[1]);
+        free_all(tab);
+        } */
+    if (str[0] == '#' && my_isnumeric(str[1])){
+        tmp = cutting(1, 5, str);
+        uid_parse(tmp);
+        free(tmp);
+    }
+    if (result)
+        return 1;
+    return 0;
+}
+
+int uid_verif(void)
+{
+    char **str = read_file("/etc/sudoers");
+
+    for (int i = 0; str[i] != NULL; i++) {
+        if (arg_verif(str[i])){
+            free_all(str);
+            return 1;
+        }
+    }
+    free_all(str);
+    return 0;
 }

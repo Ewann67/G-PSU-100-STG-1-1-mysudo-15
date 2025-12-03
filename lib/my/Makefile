@@ -51,7 +51,9 @@ SRC	=	output.c	\
 	put_at_begin.c	\
 	current_group.c	\
 	get_user.c	\
-	string_to_int.c
+	string_to_int.c	\
+	tab_len.c	\
+	cutting.c
 
 OBJ	=	$(SRC:.c=.o)
 

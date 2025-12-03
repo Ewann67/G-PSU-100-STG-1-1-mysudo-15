@@ -90,5 +90,7 @@ char *put_at_begin(char *str, char c);
 char *current_group(void);
 char *get_user(void);
 int string_to_int(char *str);
+int tab_len(char **str);
+char *cutting(int begin, int end, char *str);
 
 #endif

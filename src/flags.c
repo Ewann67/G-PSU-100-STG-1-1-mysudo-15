@@ -118,7 +118,7 @@ int execution(const char **str)
     if (str[1][0] == '-')
         begin += 2;;
     new_str = new_tab((char **)str, begin);
-    if (execv(str[begin], new_str) == -1){
+    if (execvp(str[begin], new_str) == -1){
         free_all(new_str);
         return 1;
     }

@@ -24,7 +24,7 @@ char *remove_newline(char *str)
 char *get_password(void)
 {
     char *line = NULL;
-    int len = 0;
+    size_t len = 0;
     int read = 0;
 
     printf("[sudo] password for %s: ", user_return());
