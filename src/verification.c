@@ -32,7 +32,7 @@ int state_verif(void)
             printf("Sorry, try again.\n");
             continue;
         }
-        printf("sudo: 3 incorrect password attempts\n");
+        printf("my_sudo: 3 incorrect password attempts\n");
     }
     if (state == -1 || state == 0)
         return 1;

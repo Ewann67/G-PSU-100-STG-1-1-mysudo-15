@@ -51,26 +51,6 @@ static char *found_good_line2(char **str, char *user, int *i)
     return found_good_line2(str, user, i);
 }
 
-int u_flag(const char **str)
-{
-    int i = 0;
-    char **file = read_file("/etc/passwd");
-    char *uid = found_good_line(file, (char *)str[2], &i);
-    int uid_num = 0;
-
-    if (!uid){
-        printf("sudo: unknown user %s\n", str[2]);
-        free_all(file);
-        return 1;
-    }
-    uid_num = string_to_int(uid);
-    free(uid);
-    free_all(file);
-    if (setuid(uid_num) != 0)
-        return 1;
-    return 0;
-}
-
 int g_flag(const char **str)
 {
     int i = 0;
@@ -88,6 +68,30 @@ int g_flag(const char **str)
     free_all(file);
     free(gid);
     if (setgid(gid_num) != 0)
+        printf("Failed to change gid to %s\n", str[2]);
+    return 0;
+}
+
+int u_flag(const char **str)
+{
+    int i = 0;
+    int j = 0;
+    char **file = read_file("/etc/passwd");
+    char *uid = found_good_line(file, (char *)str[2], &i);
+    int uid_num = 0;
+
+    if (!uid){
+        printf("sudo: unknown user %s\n", str[2]);
+        free_all(file);
+        return 1;
+    }
+    uid_num = string_to_int(uid);
+    printf("uid: %s\n", uid);
+    free(uid);
+    free_all(file);
+    if (g_flag(str) != 0)
+        return 1;
+    if (setuid(uid_num) != 0)
         return 1;
     return 0;
 }
