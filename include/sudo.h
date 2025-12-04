@@ -40,6 +40,7 @@ int h_verif(int argc, char **argv);
 char *found_good_line_groups(char **str, char *target);
 char *found_good_line_uid(char **str, char *target);
 char *found_good_line_gid(char **str, char *target);
+char *good_line(char **str, char *target, int *i);
 int final_verif(char *str);
 int groups_reads(char *groups);
 int virgule_process(char *str);

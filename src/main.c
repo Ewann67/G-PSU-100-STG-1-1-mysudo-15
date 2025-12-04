@@ -25,18 +25,7 @@ int handle_cmd(char **argv)
 
 void print_usage(void)
 {
-    printf("usage: sudo -h | -K | -k | -V\n");
-    printf("usage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt]\n");
-    printf("       [-u user]\n");
-    printf("usage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt]\n");
-    printf("       [-U user] [-u user] [command [arg ...]]\n");
-    printf("usage: sudo [-ABbEHkNnPS] [-r role] [-t type] [-C num]\n");
-    printf("       [-D directory] [-g group] [-h host] [-p prompt]\n");
-    printf("       [-R directory] [-T timeout] [-u user] [VAR=value]\n");
-    printf("       [-i | -s] [command [arg ...]]\n");
-    printf("usage: sudo -e [-ABkNnS] [-r role] [-t type] [-C num]\n");
-    printf("       [-D directory] [-g group] [-h host] [-p prompt]\n");
-    printf("       [-R directory] [-T timeout] [-u user] file ...\n");
+    printf("Usage: my_sudo [-u|g <user|group>] <command>\n");
 }
 
 int main(int argc, char **argv)

@@ -24,15 +24,12 @@ static int check_gid_group(char *str)
 
 static int check_group(char *str)
 {
-    char **tab;
-    int result;
     char *tmp;
+    int result;
 
-    tab = my_str_to_word_array_delim(str, '\t');
-    tmp = cutting(1, my_strlen(tab[0]), tab[0]);
+    tmp = cutting(1, my_strlen(str), str);
     result = groups_reads(tmp);
     free(tmp);
-    free_all(tab);
     return result;
 }
 
@@ -49,16 +46,39 @@ static int check_uid(char *str)
 
 static int check_user(char *str)
 {
-    char **tab;
     char *user = user_return();
     int result = 0;
 
-    tab = my_str_to_word_array_delim(str, '\t');
-    if (tab[0] != NULL && my_strcmp(tab[0], user)){
+    if (my_strcmp(str, user)){
         result = 1;
     }
     free(user);
-    free_all(tab);
+    return result;
+}
+
+static int is_valid_sudoers_line(char *str)
+{
+    if (!str || str[0] == '\0')
+        return 0;
+    if (str[0] == '#' || str[0] == '@')
+        return 0;
+    if (my_strncmp2(str, "Defaults", 8) == 0)
+        return 0;
+    return 1;
+}
+
+static char *extract_first_column(char *str)
+{
+    int i = 0;
+    char *result;
+
+    while (str[i] != '\0' && str[i] != ' ' && str[i] != '\t')
+        i++;
+    if (i == 0)
+        return NULL;
+    result = malloc(sizeof(char) * (i + 1));
+    my_strncpy(result, str, i);
+    result[i] = '\0';
     return result;
 }
 
@@ -84,14 +104,22 @@ int arg_verif(char *str)
 int uid_verif(void)
 {
     char **str = read_file("/etc/sudoers");
+    char *first_col;
 
     if (getuid() == 0)
         return 0;
     for (int i = 0; str[i] != NULL; i++) {
-        if (arg_verif(str[i])){
+        if (!is_valid_sudoers_line(str[i]))
+            continue;
+        first_col = extract_first_column(str[i]);
+        if (!first_col)
+            continue;
+        if (arg_verif(first_col)){
+            free(first_col);
             free_all(str);
             return 0;
         }
+        free(first_col);
     }
     free_all(str);
     return 1;

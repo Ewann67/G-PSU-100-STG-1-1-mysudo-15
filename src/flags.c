@@ -51,6 +51,26 @@ static char *found_good_line2(char **str, char *user, int *i)
     return found_good_line2(str, user, i);
 }
 
+static int set_privileges(int gid_num, int uid_num)
+{
+    if (setgid(gid_num) != 0)
+        return 1;
+    if (setuid(uid_num) != 0)
+        return 1;
+    return 0;
+}
+
+static int parse_user_ids(char **tmp, int *uid_num, int *gid_num)
+{
+    if (!tmp || !tmp[2] || !tmp[3]){
+        free_all(tmp);
+        return 1;
+    }
+    *uid_num = string_to_int(tmp[2]);
+    *gid_num = string_to_int(tmp[3]);
+    return 0;
+}
+
 int g_flag(const char **str)
 {
     int i = 0;
@@ -75,24 +95,25 @@ int g_flag(const char **str)
 int u_flag(const char **str)
 {
     int i = 0;
-    int j = 0;
     char **file = read_file("/etc/passwd");
-    char *uid = found_good_line(file, (char *)str[2], &i);
+    char *line = good_line(file, (char *)str[2], &i);
+    char **tmp = NULL;
     int uid_num = 0;
+    int gid_num = 0;
 
-    if (!uid){
+    if (!line){
         printf("sudo: unknown user %s\n", str[2]);
         free_all(file);
         return 1;
     }
-    uid_num = string_to_int(uid);
-    free(uid);
+    tmp = my_str_to_word_array_delim(line, ':');
+    if (parse_user_ids(tmp, &uid_num, &gid_num) != 0){
+        free_all(file);
+        return 1;
+    }
+    free_all(tmp);
     free_all(file);
-    if (g_flag(str) != 0)
-        return 1;
-    if (setuid(uid_num) != 0)
-        return 1;
-    return 0;
+    return set_privileges(gid_num, uid_num);
 }
 
 char **new_tab(char **str, int begin)

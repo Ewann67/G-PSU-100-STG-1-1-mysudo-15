@@ -29,7 +29,7 @@ char **read_file(const char *path)
     return str;
 }
 
-static char *good_line(char **str, char *target, int *i)
+char *good_line(char **str, char *target, int *i)
 {
     char **tmp;
 
