@@ -26,9 +26,12 @@ static int check_group(char *str)
 {
     char **tab;
     int result;
+    char *tmp;
 
-    tab = my_str_to_word_array(str);
-    result = groups_reads(tab[1]);
+    tab = my_str_to_word_array_delim(str, '\t');
+    tmp = cutting(1, my_strlen(tab[0]), tab[0]);
+    result = groups_reads(tmp);
+    free(tmp);
     free_all(tab);
     return result;
 }
@@ -50,7 +53,7 @@ static int check_user(char *str)
     char *user = user_return();
     int result = 0;
 
-    tab = my_str_to_word_array(str);
+    tab = my_str_to_word_array_delim(str, '\t');
     if (tab[0] != NULL && my_strcmp(tab[0], user)){
         result = 1;
     }

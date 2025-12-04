@@ -86,7 +86,6 @@ int u_flag(const char **str)
         return 1;
     }
     uid_num = string_to_int(uid);
-    printf("uid: %s\n", uid);
     free(uid);
     free_all(file);
     if (g_flag(str) != 0)
