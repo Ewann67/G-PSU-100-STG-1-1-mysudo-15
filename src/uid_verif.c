@@ -60,7 +60,7 @@ static int is_valid_sudoers_line(char *str)
 {
     if (!str || str[0] == '\0')
         return 0;
-    if (str[0] == '#' || str[0] == '@')
+    if (str[0] == '#' && my_isnumeric(str[1]) != 1 || str[0] == '@')
         return 0;
     if (my_strncmp2(str, "Defaults", 8) == 0)
         return 0;
